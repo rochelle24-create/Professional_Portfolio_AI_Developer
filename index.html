@@ -121,5 +121,18 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+
+  <script>
+    // Visit alert: one notification per browser tab session, sent through a
+    // Netlify function so the notification topic stays private.
+    (function () {
+      var ALERT_URL = "https://ai-developer-portfolio-3fd3d6.netlify.app/.netlify/functions/visit";
+      try {
+        if (sessionStorage.getItem("visitNotified")) return;
+        sessionStorage.setItem("visitNotified", "1");
+      } catch (e) { /* storage blocked: still notify */ }
+      fetch(ALERT_URL, { method: "POST", body: "portfolio" }).catch(function () { /* never affect the site */ });
+    })();
+  </script>
 </body>
 </html>
